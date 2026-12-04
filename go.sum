@@ -20,8 +20,8 @@ cloud.google.com/go/storage v1.71.1 h1:VV+UWTHX07FLnwNi2cGL9ECRHEnA9UzIMC6D88DrQ
 cloud.google.com/go/storage v1.71.1/go.mod h1:S4Fb7xUi2nm0TSlnl8V3Cc+Q0+g6AOBpzt57j5/jY8U=
 cloud.google.com/go/trace v1.18.1 h1:rt3O0OoX+XXUyXbywNyfyZIpcEZxXIt0CP5ApMyBSY8=
 cloud.google.com/go/trace v1.18.1/go.mod h1:PYEi+BJ9WudONTX7e7+r4JS8RQmkzAX30W2sdvnxNaI=
-code.cloudfoundry.org/clock v1.97.0 h1:FMtBWqP44oHGXXtMaiPTDJGECNi98o1bDQ4X4WyPeKc=
-code.cloudfoundry.org/clock v1.97.0/go.mod h1:0KMh5lpyxAOR9da6L9KNamPUVyi7oAKaQiVUrWMLM1M=
+code.cloudfoundry.org/clock v1.98.0 h1:neA8ePBRIvsuHipMGJwkwLh8kVeLYSE+lDoFWVij+oo=
+code.cloudfoundry.org/clock v1.98.0/go.mod h1:Yydpbnc2Ov0jqTYHgQ9JIwUD9FkpQoNi6QA5FA/ni1U=
 code.cloudfoundry.org/tlsconfig v0.74.0 h1:X3SE2zSCNsRoegpGHGh3XrgAyL0AtARUphRq36cPK9s=
 code.cloudfoundry.org/tlsconfig v0.74.0/go.mod h1:907rmG2JczfH+ZIn4hp7gtPK7jY/yWbp8LIPpCd08Hk=
 code.cloudfoundry.org/workpool v0.0.0-20250911194158-1489753f182e h1:NsULHptleEmqtoC8j6A8J636L9APnGn8YC0c7vocLww=
@@ -88,8 +88,8 @@ github.com/cloudfoundry/bosh-agent/v2 v2.930.0 h1:S6PWnLXgMewEDebdb2n5kgBL47UEwa
 github.com/cloudfoundry/bosh-agent/v2 v2.930.0/go.mod h1:IccwOPgoEVJ6CEiupwEMVXGGWT+hoYO3SSsz8ywEwmY=
 github.com/cloudfoundry/bosh-cli/v7 v7.11.3 h1:03qW99xJQx8A0WXOgevhl8+nB6LjNdjw+zGOZ7pfxqQ=
 github.com/cloudfoundry/bosh-cli/v7 v7.11.3/go.mod h1:gBxV4d5A22hKlI3rT6j0RQmkWkkgKRYwGb50P8fs4Vc=
-github.com/cloudfoundry/bosh-davcli v0.0.528 h1:nC7TK9ze9lKgPtAxurjMvNE3rg4ZbXJc7LD3FK/iuJ8=
-github.com/cloudfoundry/bosh-davcli v0.0.528/go.mod h1:QQET2bXjjDXZSmaDaXOC+FbhvNOzuMxFanTD+PPDwxI=
+github.com/cloudfoundry/bosh-davcli v0.0.530 h1:l6dQXl7rTVr+LrxtgTdOb2xMDR6xNGfQhoaKU2kFbHw=
+github.com/cloudfoundry/bosh-davcli v0.0.530/go.mod h1:f/nYRns/UTwLQbrWgiNoNdZleaj32ZkA6eqkunkK57Q=
 github.com/cloudfoundry/bosh-gcscli v0.0.441 h1:5XC/ilnR7D62elm4ldigfIrTHYxkCwgbrol+qTIKh2Y=
 github.com/cloudfoundry/bosh-gcscli v0.0.441/go.mod h1:m+yXIb9AspZnTKXYKHIFjubzv2pgEUkSbOA7LNQ+YmE=
 github.com/cloudfoundry/bosh-s3cli v0.0.456 h1:a4LI0oG9NgIKzeohx7+j6ygiEh69vL8j6+AaoKWqz/k=

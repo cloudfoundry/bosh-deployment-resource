@@ -25,7 +25,7 @@ require (
 	cloud.google.com/go/iam v1.15.1 // indirect
 	cloud.google.com/go/monitoring v1.32.1 // indirect
 	cloud.google.com/go/storage v1.71.1 // indirect
-	code.cloudfoundry.org/clock v1.97.0 // indirect
+	code.cloudfoundry.org/clock v1.98.0 // indirect
 	code.cloudfoundry.org/tlsconfig v0.74.0 // indirect
 	code.cloudfoundry.org/workpool v0.0.0-20250911194158-1489753f182e // indirect
 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.63.0 // indirect
@@ -56,7 +56,7 @@ require (
 	github.com/cheggaaa/pb/v3 v3.3.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/cloudfoundry/bosh-agent/v2 v2.930.0 // indirect
-	github.com/cloudfoundry/bosh-davcli v0.0.528 // indirect
+	github.com/cloudfoundry/bosh-davcli v0.0.530 // indirect
 	github.com/cloudfoundry/bosh-gcscli v0.0.441 // indirect
 	github.com/cloudfoundry/bosh-s3cli v0.0.456 // indirect
 	github.com/cloudfoundry/config-server v0.1.287 // indirect
