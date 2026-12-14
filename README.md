@@ -21,7 +21,7 @@ resource_types:
 - name: bosh-deployment
   type: docker-image
   source:
-    repository: cloudfoundry/bosh-deployment-resource
+    repository: ghcr.io/cloudfoundry/bosh-deployment-resource
 ```
 
 ## Source Configuration

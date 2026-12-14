@@ -16,8 +16,11 @@ jobs:
   # github.sha is fixed for the run, so the verified, tagged and published commit is the same.
   verify:
     if: github.repository == 'cloudfoundry/bosh-deployment-resource' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    # build-image.yml's publish jobs request packages: write; a caller must grant at least that,
+    # even with verify_only, where those jobs are skipped.
     permissions:
       contents: read
+      packages: write
     uses: ./.github/workflows/build-image.yml
     with:
       verify_only: true
@@ -58,7 +61,7 @@ jobs:
     if: needs.tag.outputs.new_tag != ''
     permissions:
       contents: read
+      packages: write
     uses: ./.github/workflows/build-image.yml
     with:
       tag: ${{ needs.tag.outputs.new_tag }}
-    secrets: inherit
