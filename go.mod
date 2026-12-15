@@ -25,8 +25,8 @@ require (
 	cloud.google.com/go/iam v1.15.1 // indirect
 	cloud.google.com/go/monitoring v1.32.1 // indirect
 	cloud.google.com/go/storage v1.71.1 // indirect
-	code.cloudfoundry.org/clock v1.98.0 // indirect
-	code.cloudfoundry.org/tlsconfig v0.74.0 // indirect
+	code.cloudfoundry.org/clock v1.99.0 // indirect
+	code.cloudfoundry.org/tlsconfig v0.75.0 // indirect
 	code.cloudfoundry.org/workpool v0.0.0-20250911194158-1489753f182e // indirect
 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.63.0 // indirect
 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.63.0 // indirect
@@ -34,10 +34,10 @@ require (
 	github.com/VividCortex/ewma v1.2.0 // indirect
 	github.com/aws/aws-sdk-go-v2 v1.49.0 // indirect
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
-	github.com/aws/aws-sdk-go-v2/config v1.33.26 // indirect
-	github.com/aws/aws-sdk-go-v2/credentials v1.21.7 // indirect
+	github.com/aws/aws-sdk-go-v2/config v1.33.27 // indirect
+	github.com/aws/aws-sdk-go-v2/credentials v1.21.8 // indirect
 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 // indirect
-	github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.34 // indirect
+	github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.35 // indirect
 	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
 	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
@@ -49,14 +49,14 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 // indirect
 	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 // indirect
 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 // indirect
-	github.com/aws/aws-sdk-go-v2/service/sts v1.54.0 // indirect
+	github.com/aws/aws-sdk-go-v2/service/sts v1.55.0 // indirect
 	github.com/aws/smithy-go v1.28.13 // indirect
 	github.com/bmatcuk/doublestar v1.3.4 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/cheggaaa/pb/v3 v3.3.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/cloudfoundry/bosh-agent/v2 v2.937.0 // indirect
-	github.com/cloudfoundry/bosh-davcli v0.0.531 // indirect
+	github.com/cloudfoundry/bosh-davcli v0.0.534 // indirect
 	github.com/cloudfoundry/bosh-gcscli v0.0.445 // indirect
 	github.com/cloudfoundry/bosh-s3cli v0.0.459 // indirect
 	github.com/cloudfoundry/config-server v0.1.287 // indirect
@@ -72,7 +72,7 @@ require (
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
-	github.com/google/pprof v0.0.0-20261202234627-4b15199a2382 // indirect
+	github.com/google/pprof v0.0.0-20261207092506-5fc685c84086 // indirect
 	github.com/google/s2a-go v0.1.11 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/googleapis/enterprise-certificate-proxy v0.3.26 // indirect
