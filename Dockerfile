@@ -9,5 +9,7 @@ RUN for cmd in check in out; do \
 
 FROM alpine:3.24 AS resource
 LABEL org.opencontainers.image.source="https://github.com/cloudfoundry/bosh-deployment-resource"
-RUN apk add --no-cache bash ca-certificates git openssh-client tar
+# The base image can lag behind the fixed packages in the Alpine repository
+RUN apk upgrade --no-cache \
+    && apk add --no-cache bash ca-certificates git openssh-client tar
 COPY --from=builder /out/ /opt/resource/
