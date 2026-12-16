@@ -578,6 +578,47 @@ var _ = Describe("OutCommand", func() {
 					},
 				}))
 			})
+
+			Context("when the stemcell name does not have a go_agent suffix", func() {
+				BeforeEach(func() {
+					interpolatedManifest = properYaml(`
+						stemcells:
+						- alias: default
+						  os: ubuntu-resolute
+						  version: "1.119"
+					`)
+
+					director.InterpolateReturns(interpolatedManifest, nil)
+
+					resoluteStemcells := []byte(`[{
+                                  "name":"bosh-google-kvm-ubuntu-resolute",
+                                  "version":"1.119",
+                                  "regular":{
+                                    "url":"https://example.com/bosh-stemcell-1.119-google-kvm-ubuntu-resolute.tgz",
+                                    "sha1":"e3fe3b2fa7e5f0111bfc0b22f30eb5658eba89c5"
+                                  }}]`)
+
+					boshIOClient.StemcellsCalls(func(name string) ([]byte, error) {
+						if name == "bosh-google-kvm-ubuntu-resolute" {
+							return resoluteStemcells, nil
+						}
+						return []byte(`[]`), nil
+					})
+				})
+
+				It("uploads the stemcell without the suffix", func() {
+					_, err := outCommand.Run(outRequest)
+					Expect(err).ToNot(HaveOccurred())
+
+					Expect(director.UploadRemoteStemcellCallCount()).To(Equal(1))
+
+					url, name, version, sha := director.UploadRemoteStemcellArgsForCall(0)
+					Expect(url).To(HaveSuffix("bosh-stemcell-1.119-google-kvm-ubuntu-resolute.tgz"))
+					Expect(name).To(Equal("bosh-google-kvm-ubuntu-resolute"))
+					Expect(version).To(Equal("1.119"))
+					Expect(sha).To(Equal("e3fe3b2fa7e5f0111bfc0b22f30eb5658eba89c5"))
+				})
+			})
 		})
 
 		Context("when a vars store config is provided", func() {
