@@ -42,15 +42,34 @@ type BoshIO interface {
 }
 
 type BoshIOClient struct {
+	// APIURL is the bosh.io stemcell API endpoint template. It defaults to
+	// boshIOAPIURL when empty.
+	APIURL string
 }
 
 func (c BoshIOClient) Stemcells(name string) ([]byte, error) {
-	resp, err := http.Get(fmt.Sprintf(boshIOAPIURL, name))
+	apiURL := c.APIURL
+	if apiURL == "" {
+		apiURL = boshIOAPIURL
+	}
+
+	resp, err := http.Get(fmt.Sprintf(apiURL, name))
 	if err != nil {
 		return nil, err
 	}
 
 	defer resp.Body.Close() //nolint:errcheck
+
+	// bosh.io reports unknown stemcell names as an empty list. Treat a 404 the
+	// same way so fallback lookups keep working if the API ever starts
+	// returning it instead.
+	if resp.StatusCode == http.StatusNotFound {
+		return []byte("[]"), nil
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("unexpected response from the stemcell API: %s", resp.Status)
+	}
+
 	return io.ReadAll(resp.Body)
 }
 
