@@ -16,11 +16,11 @@ import (
 //counterfeiter:generate . ReleaseDir
 
 type ReleaseDir interface {
-	Init(bool) error
+	Init(InitOptions) error
 	Reset() error
 
-	GenerateJob(string) error
-	GeneratePackage(string) error
+	GenerateJob(GenerateJobOptions) error
+	GeneratePackage(GeneratePackageOptions) error
 
 	// DefaultName returns a string for the release.
 	DefaultName() (string, error)
@@ -56,6 +56,7 @@ type ReleaseDir interface {
 type Config interface {
 	Name() (string, error)
 	SaveName(string) error
+	SaveBlobstore(provider string, options, privateOptions map[string]interface{}) error
 
 	Blobstore() (string, map[string]interface{}, error)
 	NoCompression() bool
@@ -64,14 +65,15 @@ type Config interface {
 //counterfeiter:generate . Generator
 
 type Generator interface {
-	GenerateJob(string) error
-	GeneratePackage(string) error
+	GenerateJob(GenerateJobOptions) error
+	GeneratePackage(GeneratePackageOptions) error
 }
 
 //counterfeiter:generate . GitRepo
 
 type GitRepo interface {
 	Init() error
+	WriteIgnoreFile() error
 	LastCommitSHA() (string, error)
 	MustNotBeDirty(force bool) (dirty bool, err error)
 }
