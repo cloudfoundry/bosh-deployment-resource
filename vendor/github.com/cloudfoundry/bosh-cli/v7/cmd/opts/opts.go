@@ -1044,11 +1044,25 @@ type GatewayFlags struct {
 // Release creation
 
 type InitReleaseOpts struct {
-	Directory DirOrCWDArg `long:"dir" description:"Release directory path if not current working directory" default:"."`
+	Args InitReleaseArgs `positional-args:"true"`
 
-	Git bool `long:"git" description:"Initialize git repository"`
+	// No default so that an omitted --dir can be told apart from an explicit
+	// --dir .; NAME only creates a subdirectory when --dir is omitted.
+	Directory DirOrCWDArg `long:"dir" description:"Release directory path if not current working directory"`
+
+	Git    bool `long:"git"    description:"Initialize git repository"`
+	Sample bool `long:"sample" description:"Generate a sample release with a job, package, source files, and a local blobstore"`
+	Force  bool `long:"force"  description:"Reinitialize an existing release"`
+
+	Blobstore               string   `long:"blobstore"                description:"Blobstore provider (e.g. local, s3, gcs); local defaults to .blobs"`
+	BlobstoreOptions        []string `long:"blobstore-option"         description:"Public blobstore option as KEY=VALUE; values are typed, quote to keep a string (repeatable)"`
+	BlobstorePrivateOptions []string `long:"blobstore-private-option" description:"Private blobstore option as KEY=VALUE; values are typed, quote to keep a string (repeatable)"`
 
 	cmd
+}
+
+type InitReleaseArgs struct {
+	Name string `positional-arg-name:"NAME"`
 }
 
 type ResetReleaseOpts struct {
@@ -1062,6 +1076,10 @@ type GenerateJobOpts struct {
 
 	Directory DirOrCWDArg `long:"dir" description:"Release directory path if not current working directory" default:"."`
 
+	Monit     bool     `long:"monit"     description:"Generate a traditional monit-based job instead of a BPM-based job"`
+	Templates []string `long:"template"  description:"Template to add as SRC:DEST (repeatable)"`
+	Packages  []string `long:"package"   description:"Package to include in the job (repeatable)"`
+
 	cmd
 }
 
@@ -1073,6 +1091,9 @@ type GeneratePackageOpts struct {
 	Args GeneratePackageArgs `positional-args:"true" required:"true"`
 
 	Directory DirOrCWDArg `long:"dir" description:"Release directory path if not current working directory" default:"."`
+
+	Files        []string `long:"files"      description:"File glob to include in the package (repeatable)"`
+	Dependencies []string `long:"dependency" description:"Package dependency (repeatable)"`
 
 	cmd
 }
