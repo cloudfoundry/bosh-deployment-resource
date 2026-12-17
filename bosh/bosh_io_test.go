@@ -36,10 +36,10 @@ var _ = Describe("LookupBoshIOStemcell", func() {
                                     "sha1":"light-sha"
                                   }}]`)
 
+		fakeBoshIOClient.StemcellsReturns(stemcells, nil)
 	})
 
 	JustBeforeEach(func() {
-		fakeBoshIOClient.StemcellsReturns(stemcells, nil)
 		stemcell, err = LookupBoshIOStemcell(
 			fakeBoshIOClient, cpi, os, version, light)
 	})
@@ -75,6 +75,7 @@ var _ = Describe("LookupBoshIOStemcell", func() {
 				URL:     "https://example.com/light-bosh-stemcell-456.40-google-kvm-ubuntu-xenial-go_agent.tgz",
 				Sha1:    "light-sha",
 			}))
+			Expect(fakeBoshIOClient.StemcellsCallCount()).To(Equal(1))
 		})
 	})
 
@@ -89,6 +90,48 @@ var _ = Describe("LookupBoshIOStemcell", func() {
 				Version: "456.40",
 				URL:     "https://example.com/bosh-stemcell-456.40-google-kvm-ubuntu-xenial-go_agent.tgz",
 				Sha1:    "regular-sha",
+			}))
+			Expect(fakeBoshIOClient.StemcellsCallCount()).To(Equal(1))
+		})
+	})
+
+	Context("when the stemcell name does not have a go_agent suffix", func() {
+		var queriedNames []string
+
+		BeforeEach(func() {
+			os = "ubuntu-noble"
+			stemcells = []byte(`[{
+                                  "name":"bosh-google-kvm-ubuntu-noble",
+                                  "version":"456.40",
+                                  "regular":{
+                                    "url":"https://example.com/bosh-stemcell-456.40-google-kvm-ubuntu-noble.tgz",
+                                    "sha1":"regular-sha"
+                                  },
+                                  "light":{
+                                    "url":"https://example.com/light-bosh-stemcell-456.40-google-kvm-ubuntu-noble.tgz",
+                                    "sha1":"light-sha"
+                                  }}]`)
+
+			fakeBoshIOClient.StemcellsCalls(func(name string) ([]byte, error) {
+				queriedNames = append(queriedNames, name)
+				if name == "bosh-google-kvm-ubuntu-noble" {
+					return stemcells, nil
+				}
+				return []byte(`[]`), nil
+			})
+		})
+
+		It("falls back to the name without the suffix", func() {
+			Expect(err).ToNot(HaveOccurred())
+			Expect(stemcell).To(Equal(BoshIOStemcell{
+				Name:    "bosh-google-kvm-ubuntu-noble",
+				Version: "456.40",
+				URL:     "https://example.com/light-bosh-stemcell-456.40-google-kvm-ubuntu-noble.tgz",
+				Sha1:    "light-sha",
+			}))
+			Expect(queriedNames).To(Equal([]string{
+				"bosh-google-kvm-ubuntu-noble-go_agent",
+				"bosh-google-kvm-ubuntu-noble",
 			}))
 		})
 	})
