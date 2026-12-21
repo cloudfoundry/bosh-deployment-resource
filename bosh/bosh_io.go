@@ -13,6 +13,8 @@ const (
 )
 
 var (
+	errStemcellVersionNotFound = errors.New("stemcell version not found")
+
 	cpiStemcellMap = map[string]string{
 		"google_cpi":     "google-kvm",
 		"alicloud_cpi":   "alicloud-kvm",
@@ -40,15 +42,34 @@ type BoshIO interface {
 }
 
 type BoshIOClient struct {
+	// APIURL is the bosh.io stemcell API endpoint template. It defaults to
+	// boshIOAPIURL when empty.
+	APIURL string
 }
 
 func (c BoshIOClient) Stemcells(name string) ([]byte, error) {
-	resp, err := http.Get(fmt.Sprintf(boshIOAPIURL, name))
+	apiURL := c.APIURL
+	if apiURL == "" {
+		apiURL = boshIOAPIURL
+	}
+
+	resp, err := http.Get(fmt.Sprintf(apiURL, name))
 	if err != nil {
 		return nil, err
 	}
 
 	defer resp.Body.Close() //nolint:errcheck
+
+	// bosh.io reports unknown stemcell names as an empty list. Treat a 404 the
+	// same way so fallback lookups keep working if the API ever starts
+	// returning it instead.
+	if resp.StatusCode == http.StatusNotFound {
+		return []byte("[]"), nil
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("unexpected response from the stemcell API: %s", resp.Status)
+	}
+
 	return io.ReadAll(resp.Body)
 }
 
@@ -57,17 +78,29 @@ func LookupBoshIOStemcell(c BoshIO, cpi, os, version string, light bool) (BoshIO
 		return BoshIOStemcell{},
 			errors.New("Auto upload of \"latest\" stemcell is not support, please use bosh-io-stemcell-resource") //nolint:staticcheck
 	}
-	name, err := stemcellName(cpi, os)
+	names, err := stemcellNames(cpi, os)
 	if err != nil {
 		return BoshIOStemcell{}, err
 	}
 
-	stemcells, err := c.Stemcells(name)
-	if err != nil {
-		return BoshIOStemcell{}, err
+	for _, name := range names {
+		stemcells, err := c.Stemcells(name)
+		if err != nil {
+			return BoshIOStemcell{}, err
+		}
+
+		stemcell, err := filterStemcells(stemcells, version, light)
+		if errors.Is(err, errStemcellVersionNotFound) {
+			continue
+		}
+		if err != nil {
+			return BoshIOStemcell{}, err
+		}
+
+		return stemcell, nil
 	}
 
-	return filterStemcells(stemcells, version, light)
+	return BoshIOStemcell{}, fmt.Errorf("did not find a suitable stemcell with version: %s", version)
 }
 
 func filterStemcells(raw []byte, version string, light bool) (BoshIOStemcell, error) {
@@ -105,13 +138,19 @@ func filterStemcells(raw []byte, version string, light bool) (BoshIOStemcell, er
 			return out, nil
 		}
 	}
-	return BoshIOStemcell{}, fmt.Errorf("did not find a suitable stemcell with version: %s", version)
+	return BoshIOStemcell{}, errStemcellVersionNotFound
 }
 
-func stemcellName(cpi, os string) (string, error) {
+// stemcellNames returns the bosh.io stemcell names to try for the given CPI and
+// operating system. Stemcells for Ubuntu jammy and older carry a "-go_agent"
+// suffix, while noble, resolute and later releases dropped it, so the suffixed
+// name is tried first and the suffix-less name is used as a fallback. Lines
+// without the suffix therefore cost one extra request.
+func stemcellNames(cpi, os string) ([]string, error) {
 	name, ok := cpiStemcellMap[cpi]
 	if !ok {
-		return "", fmt.Errorf("Failed to determine stemcell name for cpi: %s", cpi) //nolint:staticcheck
+		return nil, fmt.Errorf("Failed to determine stemcell name for cpi: %s", cpi) //nolint:staticcheck
 	}
-	return fmt.Sprintf("bosh-%s-%s-go_agent", name, os), nil
+	stemcellName := fmt.Sprintf("bosh-%s-%s", name, os)
+	return []string{stemcellName + "-go_agent", stemcellName}, nil
 }
